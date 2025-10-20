@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caçadores de Eclipses</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    
+    <!-- Tela Inicial -->
+    <section id="start-screen">
+      <h1>🚀 Caçadores de Eclipses</h1>
+      <p>Embarque em uma jornada espacial e descubra os mistérios dos eclipses!</p>
+
+      <label for="player-name">Digite seu nome de explorador:</label>
+      <input type="text" id="player-name" placeholder="Ex: AstroNando">
+      
+      <label for="helmet-color">Escolha a cor do foguete:</label>
+      <input type="color" id="helmet-color" value="#8e44ad">
+
+      <button id="start-button">Iniciar Missão</button>
+    </section>
+
+    <!-- Tela do Jogo -->
+    <section id="game-screen" class="hidden">
+      <div id="astro-dialogue">Olá, Explorador! Sou o Astro 🤖. Pronto para caçar eclipses?</div>
+      
+      <canvas id="space-canvas"></canvas>
+
+      <div id="quiz-container" class="hidden">
+        <h2>Desafio Espacial</h2>
+        <p id="quiz-question"></p>
+        <div id="quiz-options"></div>
+      </div>
+
+      <div id="puzzle-container" class="hidden">
+        <h2>Puzzle dos Eclipses</h2>
+        <p>Arraste os elementos para formar um eclipse solar!</p>
+        <div id="puzzle-area">
+          <div id="puzzle-sol" class="puzzle-piece" draggable="true">☀️ Sol</div>
+          <div id="puzzle-terra" class="puzzle-piece" draggable="true">🌍 Terra</div>
+          <div id="puzzle-lua" class="puzzle-piece" draggable="true">🌙 Lua</div>
+          <div id="drop-zone-sol" class="drop-zone"></div>
+          <div id="drop-zone-lua" class="drop-zone"></div>
+          <div id="drop-zone-terra" class="drop-zone"></div>
+        </div>
+        <button id="check-puzzle-btn">Verificar Puzzle</button>
+      </div>
+
+      <div id="drag-drop-container" class="hidden">
+        <h2>Arraste e Solte</h2>
+        <p>Posicione os corpos celestes na ordem correta para um eclipse lunar.</p>
+        <div id="drag-items">
+          <div id="drag-sol" class="drag-item" draggable="true">☀️</div>
+          <div id="drag-terra" class="drag-item" draggable="true">🌍</div>
+          <div id="drag-lua" class="drag-item" draggable="true">🌙</div>
+        </div>
+        <div id="drop-zones">
+          <div class="drop-zone" data-order="1"></div>
+          <div class="drop-zone" data-order="2"></div>
+          <div class="drop-zone" data-order="3"></div>
+        </div>
+        <button id="check-drag-btn">Verificar Ordem</button>
+      </div>
+
+      <div id="explanation-container" class="hidden">
+        <h3>Explicação</h3>
+        <p id="explanation-text"></p>
+        <button id="continue-btn">Continuar</button>
+      </div>
+
+      <button id="next-button" class="hidden">Próxima Fase</button>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="end-screen" class="hidden">
+      <h2>🌒 Parabéns, Mestre dos Eclipses!</h2>
+      <p id="player-result"></p>
+      <canvas id="certificate-canvas" width="600" height="400"></canvas>
+      <button id="download-btn">📥 Baixar Certificado</button>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/xcoTKumHIXs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
